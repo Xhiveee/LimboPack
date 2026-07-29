@@ -1,0 +1,191 @@
+# Конфигурация модуля аутентификации
+# Палитра — теги {name} в сообщениях заменяются на hex-цвета MiniMessage
+
+# Версия схемы конфига. Не изменяйте вручную — плагин использует это поле
+# для определения, нужно ли предупреждать об устаревшем конфиге после обновления.
+config-version: 1
+
+palette:
+  primary: "#4A90E2"
+  secondary: "#9B59B6"
+  success: "#2ECC71"
+  error: "#E74C3C"
+  warning: "#F1C40F"
+  neutral: "#BDC3C7"
+  info: "#3498DB"
+  gold: "#F39C12"
+
+# Максимальное время на аутентификацию. Примеры: 60s, 1m
+auth-time: "60s"
+
+# Число попыток входа до кика (за сессию в лимбо)
+login-attempts: 3
+
+# Когда true, новые игроки кикаются с сообщением registrations-disabled-kick
+disable-registrations: false
+
+# Настройки титлов (тики: 20 = 1 секунда)
+title:
+  fade-in: 10
+  stay: 60
+  fade-out: 10
+
+# Политика паролей
+password:
+  min-length: 4
+  # Max длина пароля для BCrypt не может превышать 71
+  max-length: 71
+  unsafe-check: true
+  unsafe-file: "unsafe_passwords.txt"
+  # Требовать повтор пароля при регистрации
+  register-need-repeat: true
+  # Требовать старый пароль при смене пароля
+  change-password-need-old: true
+
+# Защита от брутфорса (по IP)
+bruteforce:
+  max-attempts: 5
+  # Как долго IP заблокирован. Примеры: 4h, 30m, 1d
+  block-duration: "4h"
+
+# Сессии (автологин по IP)
+session:
+  enabled: true
+  # Сколько длится сессия. Примеры: 7d, 24h, 60m, 1w
+  duration: "7d"
+
+# Лимит регистраций с одного IP
+ip-limit:
+  # Макс. аккаунтов с одного IP
+  registrations: 3
+  # Окно времени для учёта регистраций. 0 — отключить. Примеры: 6h, 1d
+  valid-time: "6h"
+
+# Rate-limit для чат-команд внутри auth-лимбо
+rate-limit: "5s"
+
+# Ключевое слово для подтверждения деструктивных действий (unregister)
+confirm-keyword: "confirm"
+
+# Интервалы очистки кэшей
+cache:
+  purge-auth: "1h"
+  purge-bruteforce: "8h"
+
+# Cost хеширования BCrypt (4-31, больше = медленнее)
+bcrypt-cost: 10
+
+# Мир лимбо для аутентификации
+limbo:
+  dimension: "THE_END"
+  # Время мира в тиках (24000 тиков = 1 игровой день)
+  world-time: 1000
+  game-mode: "ADVENTURE"
+  spawn:
+    x: 0.5
+    y: 64.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+
+# Алиасы чат-команд в лимбо (без /)
+commands:
+  register: ["register", "reg", "r"]
+  login: ["login", "log", "l"]
+
+# Regex допустимых никнеймов
+allowed-nickname-regex: "^[a-zA-Z0-9_]{3,16}$"
+
+# Сообщения используют палитру выше и MiniMessage теги.
+# {0}, {1}, ... — нумерованные плейсхолдеры. {name} — именованные.
+# ВАЖНО: Используйте [...] для аргументов, НЕ <...> — MiniMessage парсит <...> как теги.
+messages:
+  # --- Регистрация / Вход ---
+  not-registered: "{error}Вы не зарегистрированы!"
+  wrong-password: "{error}Неверный пароль!"
+
+  # --- Кики ---
+  nickname-invalid-kick: "{error}Никнейм содержит недопустимые символы!"
+  ip-limit-kick: "{error}Превышен лимит регистраций с вашего IP."
+  wrong-nickname-case-kick: "{error}Войдите с ником {gold}{0}{error}, а не {gold}{1}{error}."
+  registrations-disabled-kick: "{error}Регистрация отключена."
+  bruteforce-attempt-kick: "{error}Слишком много попыток с вашего IP."
+  already-online: "{error}Игрок с таким ником уже онлайн."
+  reload-kick: "{error}Сервер авторизации перезагружается. Пожалуйста, переподключитесь."
+
+  # --- Таймаут ---
+  times-up: "{error}Время авторизации истекло."
+
+  # --- Вход ---
+  login: "{primary}Войдите: {secondary}/login [пароль]{primary}. Попыток: {gold}{0}"
+  login-wrong-password: "{error}Неверный пароль! Осталось попыток: {gold}{0}"
+  login-wrong-password-kick: "{error}Слишком много неверных попыток!"
+  login-successful: "{success}Вы успешно вошли!"
+  login-title: "{primary}Авторизация"
+  login-subtitle: "{secondary}/login [пароль]{primary}. Попыток: {gold}{0}"
+  login-successful-title: ""
+  login-successful-subtitle: "{success}Успешный вход!"
+
+  # --- Регистрация ---
+  register: "{primary}Зарегистрируйтесь: {secondary}/register [пароль] [повтор]"
+  register-different-passwords: "{error}Пароли не совпадают!"
+  register-password-too-short: "{error}Пароль слишком короткий!"
+  register-password-too-long: "{error}Пароль слишком длинный!"
+  register-password-unsafe: "{error}Пароль ненадёжный, выберите другой!"
+  register-successful: "{success}Вы успешно зарегистрированы!"
+  register-title: "{primary}Регистрация"
+  register-subtitle: "{secondary}/register [пароль] [повтор]"
+  register-successful-title: ""
+  register-successful-subtitle: "{success}Успешная регистрация!"
+  already-registered: "{error}Вы уже зарегистрированы."
+  usage-register: "{error}Использование: /register [пароль] [повтор]"
+  usage-login: "{error}Использование: /login [пароль]"
+
+  # --- Удаление аккаунта ---
+  unregister-successful: "{success}Аккаунт удалён!"
+  unregister-usage: "{error}Использование: /unregister [пароль] confirm"
+  unregister-console-usage: "{error}Использование (консоль): /unregister [ник]"
+
+  # --- Принудительное удаление ---
+  force-unregister-successful: "{success}Игрок {gold}{0} {success}удалён!"
+  force-unregister-kick: "{success}Ваш аккаунт удалён администратором!"
+  force-unregister-not-successful: "{error}Не удалось удалить {gold}{0}{error}."
+  force-unregister-usage: "{error}Использование: /forceunregister [ник]"
+
+  # --- Смена пароля ---
+  change-password-successful: "{success}Пароль изменён!"
+  change-password-usage: "{error}Использование: /changepassword [старый] [новый]"
+  change-password-console-usage: "{error}Использование (консоль): /changepassword [ник] [новый]"
+  change-wrong-old: "{error}Неверный старый пароль."
+  change-not-logged: "{error}Сначала войдите."
+
+  # --- Принудительная смена пароля ---
+  force-change-password-successful: "{success}Пароль игрока {gold}{0} {success}изменён!"
+  force-change-password-message: "{success}Ваш пароль изменён администратором. Используйте /changepassword для установки нового."
+  force-change-password-not-successful: "{error}Не удалось сменить пароль {gold}{0}{error}."
+  force-change-password-not-registered: "{error}Игрок {gold}{0} {error}не зарегистрирован."
+  force-change-password-usage: "{error}Использование: /forcechangepassword [ник] [новый]"
+
+  # --- Принудительная регистрация ---
+  force-register-usage: "{error}Использование: /forceregister [ник] [пароль]"
+  force-register-incorrect-nickname: "{error}Никнейм содержит недопустимые символы."
+  force-register-taken-nickname: "{error}Этот никнейм уже занят."
+  force-register-successful: "{success}Игрок {gold}{0} {success}зарегистрирован!"
+  force-register-not-successful: "{error}Не удалось зарегистрировать {gold}{0}{error}."
+
+  # --- Принудительный вход ---
+  force-login-usage: "{error}Использование: /forcelogin [ник]"
+  force-login-successful: "{success}Игрок {gold}{0} {success}авторизован!"
+  force-login-unknown-player: "{error}Игрок {gold}{0} {error}не найден!"
+
+  # --- Уничтожение сессии ---
+  destroy-session-successful: "{warning}Сессия уничтожена. Требуется повторный вход."
+  destroy-session-console-usage: "{error}Использование (консоль): /destroysession [ник]"
+  destroy-session-successful-other: "{warning}Сессия игрока {gold}{0} {warning}уничтожена."
+
+  # --- Прочее ---
+  mod-session-expired: "{error}Сессия истекла, войдите снова."
+  blocked: "{error}Вы временно заблокированы."
+  password-too-short: "{error}Пароль слишком короткий."
+  password-too-long: "{error}Пароль слишком длинный."
+  password-unsafe: "{error}Этот пароль слишком простой."

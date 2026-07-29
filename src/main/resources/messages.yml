@@ -1,0 +1,49 @@
+# Глобальные сообщения плагина (не относятся к конкретному модулю)
+# Палитра — теги {name} в сообщениях заменяются на hex-цвета MiniMessage
+palette:
+  primary: "#4A90E2"
+  secondary: "#9B59B6"
+  success: "#2ECC71"
+  error: "#E74C3C"
+  warning: "#F1C40F"
+  neutral: "#BDC3C7"
+  info: "#3498DB"
+  gold: "#F39C12"
+
+# Сообщения используют палитру выше и MiniMessage теги.
+# {0}, {1}, ... — нумерованные плейсхолдеры. {name} — именованные.
+# ВАЖНО: Используйте [...] для аргументов, НЕ <...> — MiniMessage парсит <...> как теги.
+messages:
+  # --- Общие ---
+  reload: "{success}Конфигурация перезагружена!"
+  error-occurred: "{error}Внутренняя ошибка!"
+  ratelimited: "{error}Подождите перед следующей командой!"
+  database-error: "{error}Ошибка базы данных!"
+  database-error-kick: "{error}Ошибка базы данных!"
+  no-permission: "{error}Недостаточно прав."
+  not-player: "{error}Только для игроков!"
+  event-cancelled: "{error}Событие авторизации отменено."
+
+  # --- Консольные сообщения (с префиксом и палитрой) ---
+  console-reloaded: "{success}LimboPack успешно перезагружен."
+  console-auth-disabled: "{warning}Модуль аутентификации выключен."
+  console-auth-enabled: "{success}Модуль аутентификации включён."
+  console-db-connected: "{success}Подключение к базе данных установлено."
+  console-db-error: "{error}Не удалось подключиться к базе данных: {0}"
+
+  # --- Помощь /limbopack ---
+  help-header: "{primary}Этот сервер использует LimboPack и LimboAPI."
+  help-available: "{primary}Доступные подкоманды:"
+  help-no-available: "{error}Для вас нет доступных подкоманд."
+  help-reload: "{secondary}/limbopack reload {neutral}- перезагрузить конфигурацию"
+  help-info: "{secondary}/limbopack info {neutral}- статистика плагина"
+  help-who: "{secondary}/limbopack who [ник] {neutral}- статус игрока"
+
+  # --- /limbopack info ---
+  info-summary: "{primary}Аккаунтов: {gold}{0}{primary} | Онлайн: {gold}{1}{primary} | В авторизации: {gold}{2}{primary} | Авторизовано: {gold}{3}"
+  info-db-offline: "{error}База данных недоступна."
+
+  # --- /limbopack who ---
+  who-usage: "{error}Использование: /limbopack who [ник]"
+  who-not-found: "{error}Игрок {gold}{0} {error}не найден в базе."
+  who-summary: "{primary}Игрок: {gold}{0}\n{primary}UUID: {neutral}{1}\n{primary}Рег. IP: {neutral}{2}\n{primary}Последний IP: {neutral}{3}\n{primary}Рег. дата: {neutral}{4,date} {4,time}\n{primary}Последний вход: {neutral}{5,date} {5,time}\n{primary}Онлайн: {neutral}{6} | Авторизован: {neutral}{7}"

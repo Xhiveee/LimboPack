@@ -1,0 +1,50 @@
+# LimboPack main configuration
+# Сообщения используют MiniMessage + теги палитры из конфигов модулей.
+
+# Версия схемы конфига. Не изменяйте вручную — плагин использует это поле
+# для определения, нужно ли предупреждать об устаревшем конфиге после обновления.
+config-version: 1
+
+# Глобальный префикс всех сообщений плагина (теги палитры берутся из конфига модуля).
+prefix: "{primary}LimboPack {neutral}»"
+
+# Модули плагина
+modules:
+  auth:
+    enabled: true
+    config: "modules/auth.yml"
+
+# База данных (общая для всех модулей)
+database:
+  type: SQLITE
+  sqlite:
+    file: "database.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "limbopack"
+    user: "root"
+    password: "password"
+    parameters: "?useSSL=false"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "limbopack"
+    user: "postgres"
+    password: "password"
+    parameters: "?sslmode=disable"
+
+# Состояния прав команд: FALSE, TRUE, PERMISSION
+# При PERMISSION игроку нужно соответствующее право (permission node)
+permissions:
+  changepassword: "PERMISSION"
+  destroysession: "PERMISSION"
+  unregister: "PERMISSION"
+  forcechangepassword: "PERMISSION"
+  forceregister: "PERMISSION"
+  forcelogin: "PERMISSION"
+  forceunregister: "PERMISSION"
+  reload: "PERMISSION"
+  info: "PERMISSION"
+  who: "PERMISSION"
+  help: "TRUE"

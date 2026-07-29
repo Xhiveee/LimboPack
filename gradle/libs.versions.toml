@@ -1,0 +1,24 @@
+[versions]
+velocity-api = "3.5.0-SNAPSHOT"
+bcrypt = "0.10.2"
+snakeyaml = "2.2"
+hikaricp = "5.1.0"
+sqlite-jdbc = "3.46.1.0"
+mysql-connector = "8.0.33"
+postgresql = "42.7.3"
+
+shadow = "9.6.1"
+run-task = "3.0.2"
+
+[libraries]
+velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity-api" }
+bcrypt = { module = "at.favre.lib:bcrypt", version.ref = "bcrypt" }
+snakeyaml = { module = "org.yaml:snakeyaml", version.ref = "snakeyaml" }
+hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikaricp" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }
+mysql-connector = { module = "com.mysql:mysql-connector-j", version.ref = "mysql-connector" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-velocity = { id = "xyz.jpenilla.run-velocity", version.ref = "run-task" }

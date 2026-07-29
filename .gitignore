@@ -1,0 +1,58 @@
+# Gradle build & cache directories
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.gradletasknamecache
+
+# Compiled output & IDE artifacts
+bin/
+out/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+
+# VS Code
+.vscode/
+
+# Local Velocity test server (runVelocity task)
+run/
+runVelocity/
+
+# Database files & local runtime storage
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Compiled archives (exclude fat-jars, keep wrapper jar)
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Temporary & backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
